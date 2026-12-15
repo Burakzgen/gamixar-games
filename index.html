@@ -4,7 +4,7 @@
 <title>Gamixar Games • Music Games</title>
 <meta name="description" content="Play the mini piano and explore musical games for Android, from Piano Zoo Animals to Aqua Xylophone.">
 <link rel="icon" href="g.svg"><link rel="stylesheet" href="style.css">
-<script src="theme.js"></script><script defer src="catalog.js"></script><script defer src="app.js?v=2"></script><script defer src="stage.js"></script><style>.line,#filters{flex-wrap:wrap;gap:9px}.info span,#title{overflow-wrap:anywhere}.card{min-width:0}.info small{overflow-wrap:anywhere}</style></head>
+<script src="theme.js"></script><script defer src="stage.js"></script><style>.line,#filters{flex-wrap:wrap;gap:9px}.info span,#title{overflow-wrap:anywhere}.card{min-width:0}.info small{overflow-wrap:anywhere}</style></head>
 <body id="top">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="play" viewBox="0 0 24 26"><path fill="#36baff" d="M2 1 14 13 2 25Q1 25 1 23V3Q1 1 2 1"/><path fill="#38d289" d="M2 1Q3 0 5 1L18 9 14 13Z"/><path fill="#ff4858" d="M2 25Q3 26 5 25L18 17 14 13Z"/><path fill="#ffd047" d="M18 9L23 12Q24 13 23 14L18 17 14 13Z"/></symbol>
@@ -34,6 +34,22 @@
 <section id="studio"><div class="wrap block">
 <img alt="" src="g.svg" width="88"><div><h2>Gamixar Games</h2><p>We make mobile games for curious ears. A cat’s meow becomes a piano note, a bubble becomes a beat. Our favorite part is hearing what you play next.</p></div>
 </div></section></main>
-<footer class="wrap row" id="contact"><b>© 2026 Gamixar Games</b><a href="mailto:gamixargames@gmail.com">gamixargames@gmail.com</a><a href="privacy.html">Privacy policy</a></footer>
+<footer class="wrap row" id="contact"><b>© 2026 Gamixar Games</b><a href="mailto:gamixargames@gmail.com">gamixargames@gmail.com</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a></footer>
 <dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
-</body></html>
+<script>
+function loadGames(fresh) {
+  const script = document.createElement('script')
+  script.src = 'catalog.js' + (fresh ? '?v=' + Date.now() : '')
+  script.onload = () => {
+    const app = document.createElement('script')
+    app.src = 'app.js?v=2'
+    document.body.append(app)
+  }
+  script.onerror = () => {
+    if (fresh) loadGames(false)
+    else document.querySelector('#grid').textContent = 'Unable to load games. Please refresh the page.'
+  }
+  document.body.append(script)
+}
+loadGames(true)
+</script></body></html>
