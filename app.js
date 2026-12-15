@@ -1,12 +1,9 @@
 const $=s=>document.querySelector(s)
-const games=[
- ['Piano Zoo Animals','PianoZooCatsDogs',1,'#80dfce','Make your own piano tune with animal sounds.'],
- ['Piano Zoo Dogs','PianoZooDogs',1,'#ffc379','Try new tunes on the piano with a pack of puppies.'],
- ['Piano Zoo Cats','PianoZooCats',1,'#c7afff','Play a song with a chorus of meows.'],
- ['Piano Candy','CandyChocoXyloPiano',1,'#ffafcf','Tap the candy-colored keys to find your tune.'],
- ['Fun Guitar','FunKidsGuitar',2,'#99c9ff','Strum the strings and explore guitar sounds.'],
- ['Aqua Xylophone','AquaXyloTunes',3,'#80e3fa','Play the xylophone under the sea.']
-]
+const catalog=window.GAMIXAR_CATALOG
+const encode=value=>value.replace(/[&<>"']/g,s=>'&#'+s.charCodeAt(0)+';')
+const labels=['All',...new Set(catalog.map(g=>encode(g.category)))]
+const games=catalog.map(g=>[encode(g.name),g.id,labels.indexOf(encode(g.category)),g.color,encode(g.description)])
+const shots=catalog.map(g=>g.shots)
 let filter=0
 const dialog=$('dialog'), content=$('#content')
 // Reveal each row as it enters the viewport, including after filtering.
@@ -22,8 +19,6 @@ function reveal(el){
  el.classList.add('waiting')
  reveals.observe(el)
 }
-const shots=games.map((_,i)=>['shot'+i+(i===4?'.jpg':'.png'),'game'+i+'-2.webp','game'+i+'-3.webp'])
-const labels=['All','Piano','Guitar','Xylophone']
 // On touch screens show a short, silent preview once per card.
 const previews=new IntersectionObserver(entries=>{
  for(const {target:card,isIntersecting} of entries){
@@ -41,15 +36,16 @@ const previews=new IntersectionObserver(entries=>{
  }
 },{rootMargin:'-10% 0px -10% 0px',threshold:.6})
 function render(){
+ if(!games.length)$('#grid').innerHTML='<p>New games are on the way.</p>'
  document.querySelectorAll('.card').forEach(el=>{reveals.unobserve(el);previews.unobserve(el)})
  $('#filters').innerHTML=labels.map((s,i)=>`<button aria-pressed="${filter===i}">${s}</button>`).join('')
  $('#grid').innerHTML=games.map(([name,id,c,bg],i)=>filter&&filter!==c?'':`
- <button class="card ${i>3?'tall':''}" style="--bg:${bg}" data-game="${i}" aria-label="Preview ${name}" aria-haspopup="dialog">
+ <button class="card ${catalog[i].portrait?'tall':''}" style="--bg:${bg}" data-game="${i}" aria-label="Preview ${name}" aria-haspopup="dialog">
   <span class="cover" aria-hidden="true">
    ${shots[i].map((url,n)=>`<img class="frame f${n}" src="${url}" loading="lazy" alt="">`).join('')}
    <span class="strip">${'<b></b>'.repeat(3)}</span>
   </span>
-  <span class="info"><img src="icon${i}.png" alt=""><span>${name}<small>${labels[c]}</small></span><svg><use href="#arrow"/></svg></span>
+  <span class="info"><img src="${catalog[i].icon}" alt=""><span>${name}<small>${labels[c]}</small></span><svg><use href="#arrow"/></svg></span>
  </button>`).join('')
  document.querySelectorAll('.card').forEach(el=>{reveal(el);previews.observe(el)})
 }
@@ -59,9 +55,9 @@ $('#filters').onclick=e=>{
 }
 function gallery(i){
  const [name,,category,bg,eng]=games[i]
- const slides=i===4?[shots[i][1],shots[i][0],shots[i][2]]:shots[i]
+ const slides=catalog[i].id==='com.GamixarGames.FunKidsGuitar'?[shots[i][1],shots[i][0],shots[i][2]]:shots[i]
  let current=0
- content.innerHTML=`<div class="game ${i>3?'portrait':''}" style="--bg:${bg}">
+ content.innerHTML=`<div class="game ${catalog[i].portrait?'portrait':''}" style="--bg:${bg}">
   <div class="gallery">
    <div class="screens">${slides.map((url,n)=>`<img src="${url}" alt="${name} screenshot ${n+1}" ${n?'hidden':''}>`).join('')}</div>
    <div class="controls">
@@ -71,10 +67,10 @@ function gallery(i){
    </div>
   </div>
   <div class="details">
-   <img class="badge" src="icon${i}.png" alt="">
+   <img class="badge" src="${catalog[i].icon}" alt="">
    <small>${labels[category]} · Android</small>
    <h3 id="title">${name}</h3><p>${eng}</p>
-   <a class="btn dark" href="https://play.google.com/store/apps/details?id=com.GamixarGames.${games[i][1]}"><svg><use href="#play"/></svg>Open on Google Play</a>
+   <a class="btn dark" href="https://play.google.com/store/apps/details?id=${encodeURIComponent(games[i][1])}"><svg><use href="#play"/></svg>Open on Google Play</a>
   </div>
  </div>`
  const frames=[...$('.screens').children]
