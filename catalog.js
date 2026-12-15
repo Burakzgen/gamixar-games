@@ -1,19 +1,5 @@
 window.GAMIXAR_CATALOG = [
   {
-    "category": "Guitar",
-    "color": "#ac96ff",
-    "description": "Start enjoying fun guitar with your children have fun and learn at the same time",
-    "icon": "art-4038fb856b85ce42bd11b155.webp",
-    "id": "com.GamixarGames.FunKidsGuitar",
-    "name": "Fun Guitar",
-    "portrait": true,
-    "shots": [
-      "art-51fa3bbdfe9a8185d513d67d.webp",
-      "art-463533e442efbbb6bd99d281.webp",
-      "art-e7c51faf3fb431ce67673bf9.webp"
-    ]
-  },
-  {
     "category": "Piano",
     "color": "#80dfce",
     "description": "Make your own piano tune with animal sounds.",
@@ -67,6 +53,20 @@ window.GAMIXAR_CATALOG = [
       "shot3.png",
       "game3-2.webp",
       "game3-3.webp"
+    ]
+  },
+  {
+    "category": "Guitar",
+    "color": "#ac96ff",
+    "description": "Start enjoying fun guitar with your children have fun and learn at the same time",
+    "icon": "art-4038fb856b85ce42bd11b155.webp",
+    "id": "com.GamixarGames.FunKidsGuitar",
+    "name": "Fun Guitar",
+    "portrait": true,
+    "shots": [
+      "art-51fa3bbdfe9a8185d513d67d.webp",
+      "art-463533e442efbbb6bd99d281.webp",
+      "art-e7c51faf3fb431ce67673bf9.webp"
     ]
   },
   {
